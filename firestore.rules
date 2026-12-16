@@ -34,7 +34,7 @@ service cloud.firestore {
       return dados.keys().hasOnly([
           'nome', 'servico', 'bairro', 'cidade',
           'descricaoCurta', 'descricaoCompleta',
-          'preco', 'duracao', 'horario', 'whatsapp', 'tags',
+          'preco', 'duracao', 'horario', 'whatsapp', 'tags', 'opcoes', 'idade',
           'imagemUrl', 'imagemPath', 'ordem',
           'destaque', 'verificado', 'publicado',
           'criadoEm', 'atualizadoEm'
@@ -60,6 +60,8 @@ service cloud.firestore {
         && textoValido(dados.horario, 0, 120)
         && textoOpcionalValido(dados.whatsapp, 200)
         && dados.tags is list && dados.tags.size() <= 8
+        && (!('opcoes' in dados) || (dados.opcoes is list && dados.opcoes.size() <= 40))
+        && (!('idade' in dados) || dados.idade == null || (dados.idade is int && dados.idade >= 18 && dados.idade <= 99))
         && textoOpcionalValido(dados.imagemUrl, 2000)
         && textoOpcionalValido(dados.imagemPath, 500)
         && (dados.ordem == null || dados.ordem is int)

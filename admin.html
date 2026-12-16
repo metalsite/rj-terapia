@@ -169,6 +169,18 @@
             </div>
 
             <div class="campo">
+              <label for="campo-idade">Idade</label>
+              <input type="number" id="campo-idade" min="18" max="99" placeholder="Opcional — ex.: 32">
+              <p class="ajuda">Usada no filtro de idade da vitrine. Vazio = não aparece nesse filtro.</p>
+            </div>
+
+            <div class="campo">
+              <label>Opções do anúncio</label>
+              <p class="ajuda">Marque tudo que se aplica — cada opção marcada vira filtro clicável na vitrine.</p>
+              <div id="grupos-opcoes"></div>
+            </div>
+
+            <div class="campo">
               <label for="campo-imagem-arquivo">Foto do profissional (enviar arquivo)</label>
               <input type="file" id="campo-imagem-arquivo" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" disabled>
               <p class="ajuda" id="aviso-upload-storage">

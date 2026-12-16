@@ -20,7 +20,7 @@
       </a>
       <nav aria-label="Navegação principal">
         <a href="anuncio.html">Anuncie aqui</a>
-      </nav>   
+      </nav>
     </div>
   </header>
 
@@ -72,6 +72,20 @@
           </select>
         </div>
       </div>
+      <details class="painel-filtros" id="painel-filtros">
+        <summary>🔎 Filtros avançados</summary>
+        <div class="filtros-principais">
+          <div class="campo"><label for="preco-min">Preço R$ - 1 hora · Mín</label>
+            <select id="preco-min"><option value="">Qualquer</option><option>50</option><option>100</option><option>150</option><option>200</option><option>300</option><option>500</option></select></div>
+          <div class="campo"><label for="preco-max">Preço R$ - 1 hora · Máx</label>
+            <select id="preco-max"><option value="">Qualquer</option><option>100</option><option>150</option><option>200</option><option>300</option><option>500</option><option>1000</option></select></div>
+          <div class="campo"><label for="idade-min">Idade · Mín</label>
+            <select id="idade-min"><option value="">Qualquer</option><option>18</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div>
+          <div class="campo"><label for="idade-max">Idade · Máx</label>
+            <select id="idade-max"><option value="">Qualquer</option><option>25</option><option>30</option><option>40</option><option>50</option><option>60</option></select></div>
+        </div>
+        <div id="grupos-filtros"></div>
+      </details>
       <p class="contagem-resultados" id="contagem-resultados" aria-live="polite"></p>
     </section>
 
