@@ -202,7 +202,9 @@ function renderizarLista() {
   const servicos = [
     ...new Set([
       ...servicosPadrao,
-      ...anuncios.map((p) => p.servico).filter(Boolean),
+      ...anuncios.flatMap((p) =>
+        String(p.servico || "").split(",").map((c) => c.trim()).filter(Boolean)
+      ),
     ]),
   ].sort((a, b) => a.localeCompare(b, "pt-BR"));
   elementos.listaServicos.innerHTML = servicos

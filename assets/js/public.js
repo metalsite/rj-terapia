@@ -124,12 +124,22 @@ function precoParaOrdenar(anuncio, crescente) {
   return preco;
 }
 
+// Um anúncio pode ter várias categorias separadas por vírgula no campo
+// "Tipo de serviço" (ex.: "Massagem Relaxante, Shiatsu"). Cada uma vira
+// uma opção própria no filtro da vitrine.
+function categoriasDoAnuncio(anuncio) {
+  return String(anuncio.servico || "")
+    .split(",")
+    .map((c) => c.trim())
+    .filter(Boolean);
+}
+
 function anunciosFiltrados() {
   const termo = normalizarTexto(elementos.busca.value);
   const servico = elementos.filtroServico.value;
 
   const lista = todosAnuncios.filter((anuncio) => {
-    if (servico && anuncio.servico !== servico) return false;
+    if (servico && !categoriasDoAnuncio(anuncio).includes(servico)) return false;
     if (!termo) return true;
     const texto = normalizarTexto(
       [
@@ -170,7 +180,7 @@ function anunciosFiltrados() {
 
 function atualizarServicos() {
   const selecionado = elementos.filtroServico.value;
-  const servicos = [...new Set(todosAnuncios.map((a) => a.servico).filter(Boolean))].sort(
+  const servicos = [...new Set(todosAnuncios.flatMap(categoriasDoAnuncio))].sort(
     (a, b) => a.localeCompare(b, "pt-BR")
   );
   elementos.filtroServico.innerHTML =
