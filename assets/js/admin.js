@@ -9,6 +9,7 @@ import {
 } from "./site-config.js";
 import { firebaseConfigurado, obterFirebase } from "./firebase-app.js";
 import { PRODUTOS_INICIAIS } from "./produtos-iniciais.js";
+import { GRUPOS_OPCOES } from "./opcoes.js";
 import {
   analisarPreco,
   analisarWhatsApp,
@@ -24,6 +25,23 @@ import {
 } from "./utils.js";
 
 aplicarNomeDoSite(SITE_CONFIG);
+
+// Caixas de seleção dos grupos de opções (tipos de massagem, pagamento…)
+const gruposOpcoesEl = $("#grupos-opcoes");
+if (gruposOpcoesEl) {
+  gruposOpcoesEl.innerHTML = GRUPOS_OPCOES.map((grupo) => `
+    <fieldset class="grupo-opcoes"><legend>${escaparHtml(grupo.titulo)}</legend>
+      <div class="opcoes-lista">${grupo.opcoes.map((opcao) => `
+        <label class="opcao-chip"><input type="checkbox" value="${escaparHtml(opcao)}"> ${escaparHtml(opcao)}</label>`).join("")}
+      </div></fieldset>`).join("");
+}
+function opcoesMarcadas() {
+  return [...document.querySelectorAll("#grupos-opcoes input:checked")].map((i) => i.value);
+}
+function marcarOpcoes(lista) {
+  const marcadas = new Set(Array.isArray(lista) ? lista : []);
+  document.querySelectorAll("#grupos-opcoes input").forEach((i) => { i.checked = marcadas.has(i.value); });
+}
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -74,6 +92,7 @@ const elementos = {
     imagemUrl: $("#campo-imagem-url"),
     whatsapp: $("#campo-whatsapp"),
     tags: $("#campo-tags"),
+    idade: $("#campo-idade"),
     bairro: $("#campo-bairro"),
     cidade: $("#campo-cidade"),
     ordem: $("#campo-ordem"),
@@ -258,6 +277,7 @@ function limparFormulario() {
   anuncioEmEdicao = null;
   removerImagemAtual = false;
   elementos.formulario.reset();
+  marcarOpcoes([]);
   elementos.campos.publicado.checked = true;
   elementos.tituloFormulario.textContent = "Novo anúncio";
   elementos.botaoSalvar.textContent = "Cadastrar anúncio";
@@ -300,6 +320,8 @@ function preencherFormulario(anuncio) {
   elementos.campos.imagemUrl.value = anuncio.imagemPath ? "" : anuncio.imagemUrl || "";
   elementos.campos.whatsapp.value = anuncio.whatsapp || "";
   elementos.campos.tags.value = Array.isArray(anuncio.tags) ? anuncio.tags.join(", ") : "";
+  elementos.campos.idade.value = anuncio.idade ?? "";
+  marcarOpcoes(anuncio.opcoes);
   elementos.campos.ordem.value =
     anuncio.ordem === null || anuncio.ordem === undefined ? "" : anuncio.ordem;
   elementos.campos.publicado.checked = Boolean(anuncio.publicado);
@@ -446,6 +468,8 @@ function validarFormulario() {
     duracao,
     whatsapp,
     tags,
+    idade: c.idade.value === "" ? null : Number(c.idade.value),
+    opcoes: opcoesMarcadas(),
     arquivo,
     imagemUrl,
     ordem,
@@ -538,6 +562,8 @@ async function salvarAnuncio(evento) {
       duracao: dados.duracao,
       whatsapp: dados.whatsapp,
       tags: dados.tags,
+      idade: dados.idade,
+      opcoes: dados.opcoes,
       imagemUrl,
       imagemPath,
       ordem: dados.ordem,

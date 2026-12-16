@@ -3,6 +3,7 @@
 
 import { SITE_CONFIG } from "./site-config.js";
 import { PRODUTOS_INICIAIS } from "./produtos-iniciais.js";
+import { GRUPOS_OPCOES } from "./opcoes.js";
 import { firebaseConfigurado, obterFirebase } from "./firebase-app.js";
 import {
   aplicarNomeDoSite,
@@ -23,6 +24,11 @@ const elementos = {
   busca: document.querySelector("#busca"),
   filtroServico: document.querySelector("#filtro-servico"),
   ordenacao: document.querySelector("#ordenacao"),
+  precoMin: document.querySelector("#preco-min"),
+  precoMax: document.querySelector("#preco-max"),
+  idadeMin: document.querySelector("#idade-min"),
+  idadeMax: document.querySelector("#idade-max"),
+  gruposFiltros: document.querySelector("#grupos-filtros"),
   contagem: document.querySelector("#contagem-resultados"),
   grade: document.querySelector("#grade-produtos"),
   carregando: document.querySelector("#estado-carregando"),
@@ -44,6 +50,24 @@ const elementos = {
 };
 
 let todosAnuncios = [];
+const opcoesSelecionadas = new Set();
+if (elementos.gruposFiltros) {
+  elementos.gruposFiltros.innerHTML = GRUPOS_OPCOES.map((grupo) => `
+    <div class="grupo-filtro"><h3>${escaparHtml(grupo.titulo)}</h3>
+      <div class="opcoes-lista">${grupo.opcoes.map((opcao) =>
+        `<button type="button" class="filtro-chip" data-opcao="${escaparHtml(opcao)}" aria-pressed="false">${escaparHtml(opcao)}</button>`).join("")}
+      </div></div>`).join("");
+  elementos.gruposFiltros.addEventListener("click", (evento) => {
+    const chip = evento.target.closest("[data-opcao]");
+    if (!chip) return;
+    const opcao = chip.dataset.opcao;
+    if (opcoesSelecionadas.has(opcao)) opcoesSelecionadas.delete(opcao);
+    else opcoesSelecionadas.add(opcao);
+    chip.classList.toggle("ativo", opcoesSelecionadas.has(opcao));
+    chip.setAttribute("aria-pressed", String(opcoesSelecionadas.has(opcao)));
+    renderizar();
+  });
+}
 const configurado = firebaseConfigurado();
 
 function mostrarErro(mensagem) {
@@ -140,6 +164,14 @@ function anunciosFiltrados() {
 
   const lista = todosAnuncios.filter((anuncio) => {
     if (servico && !categoriasDoAnuncio(anuncio).includes(servico)) return false;
+    const opcoesAnuncio = Array.isArray(anuncio.opcoes) ? anuncio.opcoes : [];
+    for (const opcao of opcoesSelecionadas) if (!opcoesAnuncio.includes(opcao)) return false;
+    const precoMin = Number(elementos.precoMin?.value), precoMax = Number(elementos.precoMax?.value);
+    if (precoMin && !(Number(anuncio.preco) >= precoMin)) return false;
+    if (precoMax && !(Number(anuncio.preco) <= precoMax && anuncio.preco != null)) return false;
+    const idadeMin = Number(elementos.idadeMin?.value), idadeMax = Number(elementos.idadeMax?.value);
+    if (idadeMin && !(Number(anuncio.idade) >= idadeMin)) return false;
+    if (idadeMax && !(Number(anuncio.idade) <= idadeMax && anuncio.idade != null)) return false;
     if (!termo) return true;
     const texto = normalizarTexto(
       [
@@ -246,7 +278,7 @@ function abrirDetalhe(anuncio) {
   elementos.modalPrecos.innerHTML = precoHtml(anuncio);
   elementos.modalDescricao.textContent =
     anuncio.descricaoCompleta || anuncio.descricaoCurta || "Sem descrição detalhada.";
-  elementos.modalTags.innerHTML = tagsHtml(anuncio, 12).replace(
+  elementos.modalTags.innerHTML = tagsHtml({ tags: [...(anuncio.tags || []), ...(anuncio.opcoes || [])] }, 40).replace(
     'class="chips"',
     'class="chips" style="margin-top:.75rem"'
   );
@@ -288,7 +320,7 @@ elementos.modal.addEventListener("click", (evento) => {
   if (!dentro) elementos.modal.close();
 });
 
-for (const controle of [elementos.busca, elementos.filtroServico, elementos.ordenacao]) {
+for (const controle of [elementos.busca, elementos.filtroServico, elementos.ordenacao, elementos.precoMin, elementos.precoMax, elementos.idadeMin, elementos.idadeMax].filter(Boolean)) {
   controle.addEventListener("input", renderizar);
   controle.addEventListener("change", renderizar);
 }
@@ -296,6 +328,9 @@ for (const controle of [elementos.busca, elementos.filtroServico, elementos.orde
 elementos.limparFiltros.addEventListener("click", () => {
   elementos.busca.value = "";
   elementos.filtroServico.value = "";
+  opcoesSelecionadas.clear();
+  document.querySelectorAll(".filtro-chip.ativo").forEach((c) => { c.classList.remove("ativo"); c.setAttribute("aria-pressed", "false"); });
+  for (const s of [elementos.precoMin, elementos.precoMax, elementos.idadeMin, elementos.idadeMax]) if (s) s.value = "";
   renderizar();
   elementos.busca.focus();
 });
