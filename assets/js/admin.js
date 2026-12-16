@@ -27,7 +27,7 @@ import {
 aplicarNomeDoSite(SITE_CONFIG);
 
 // Caixas de seleção dos grupos de opções (tipos de massagem, pagamento…)
-const gruposOpcoesEl = $("#grupos-opcoes");
+const gruposOpcoesEl = document.querySelector("#grupos-opcoes");
 if (gruposOpcoesEl) {
   gruposOpcoesEl.innerHTML = GRUPOS_OPCOES.map((grupo) => `
     <fieldset class="grupo-opcoes"><legend>${escaparHtml(grupo.titulo)}</legend>
