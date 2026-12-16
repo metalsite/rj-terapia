@@ -1100,3 +1100,15 @@ textarea::placeholder {
 .cartao-categoria { color: var(--primaria); }
 .preco { color: var(--primaria-escura); }
 .selo { border-color: rgba(255,77,141,.5); }
+
+/* ---------- Grupos de opções / filtros avançados ---------- */
+.grupo-opcoes { border: 1px solid var(--borda); border-radius: var(--raio); margin: 0 0 .8rem; padding: .7rem .9rem; }
+.grupo-opcoes legend, .grupo-filtro h3 { color: var(--primaria); font-weight: 800; font-size: 1.05rem; padding: 0 .3rem; margin: 0 0 .5rem; }
+.opcoes-lista { display: flex; flex-wrap: wrap; gap: .45rem; }
+.opcao-chip, .filtro-chip { border: 1px solid var(--borda); background: var(--superficie-2); color: var(--texto); border-radius: 8px; padding: .45rem .8rem; font-size: .95rem; cursor: pointer; }
+.opcao-chip:has(input:checked), .filtro-chip.ativo { background: var(--primaria); border-color: var(--primaria); color: #fff; font-weight: 700; }
+.opcao-chip input { accent-color: var(--primaria); }
+.painel-filtros { border: 1px solid var(--borda); border-radius: var(--raio); padding: .9rem 1rem; margin: 0 0 1rem; background: var(--superficie); }
+.painel-filtros summary { cursor: pointer; font-weight: 800; color: var(--primaria); font-size: 1.05rem; }
+.filtros-principais { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.grupo-filtro { margin-bottom: 1rem; }
