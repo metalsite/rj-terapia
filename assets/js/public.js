@@ -52,6 +52,9 @@ const elementos = {
 
 let todosAnuncios = [];
 const opcoesSelecionadas = new Set();
+let precoTocado = false, idadeTocada = false;
+elementos.precoMin?.addEventListener("change", () => { precoTocado = true; });
+elementos.idadeMin?.addEventListener("change", () => { idadeTocada = true; });
 if (elementos.gruposFiltros) {
   elementos.gruposFiltros.innerHTML = GRUPOS_OPCOES.map((grupo) => `
     <div class="grupo-filtro"><h3>${escaparHtml(grupo.titulo)}</h3>
@@ -167,10 +170,10 @@ function anunciosFiltrados() {
     if (servico && !categoriasDoAnuncio(anuncio).includes(servico)) return false;
     const opcoesAnuncio = Array.isArray(anuncio.opcoes) ? anuncio.opcoes : [];
     for (const opcao of opcoesSelecionadas) if (!opcoesAnuncio.includes(opcao)) return false;
-    const precoMin = Number(elementos.precoMin?.value), precoMax = Number(elementos.precoMax?.value);
+    const precoMin = precoTocado ? Number(elementos.precoMin?.value) : 0, precoMax = Number(elementos.precoMax?.value);
     if (precoMin && !(anuncio.preco != null && Number(anuncio.preco) <= precoMin)) return false;
     if (precoMax && !(Number(anuncio.preco) <= precoMax && anuncio.preco != null)) return false;
-    const idadeMin = Number(elementos.idadeMin?.value), idadeMax = Number(elementos.idadeMax?.value);
+    const idadeMin = idadeTocada ? Number(elementos.idadeMin?.value) : 0, idadeMax = Number(elementos.idadeMax?.value);
     if (idadeMin && !(anuncio.idade != null && Number(anuncio.idade) <= idadeMin)) return false;
     if (idadeMax && !(Number(anuncio.idade) <= idadeMax && anuncio.idade != null)) return false;
     if (!termo) return true;
@@ -353,7 +356,7 @@ elementos.limparFiltros.addEventListener("click", () => {
   elementos.filtroServico.value = "";
   opcoesSelecionadas.clear();
   document.querySelectorAll(".filtro-chip.ativo").forEach((c) => { c.classList.remove("ativo"); c.setAttribute("aria-pressed", "false"); });
-  for (const s of [elementos.precoMin, elementos.precoMax, elementos.idadeMin, elementos.idadeMax]) if (s) s.value = "";
+  precoTocado = false; idadeTocada = false; if (elementos.precoMin) elementos.precoMin.selectedIndex = 0; if (elementos.idadeMin) elementos.idadeMin.selectedIndex = 0;
   renderizar();
   elementos.busca.focus();
 });
