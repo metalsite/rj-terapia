@@ -1112,3 +1112,12 @@ textarea::placeholder {
 .painel-filtros summary { cursor: pointer; font-weight: 800; color: var(--primaria); font-size: 1.05rem; }
 .filtros-principais { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin: 1rem 0; }
 .grupo-filtro { margin-bottom: 1rem; }
+.chips-bairros { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: 0 0 1rem; }
+.chips-bairros:empty { display: none; }
+.chips-bairros-titulo { font-weight: 800; color: var(--primaria); }
+.planos-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; padding-bottom: 2.5rem; }
+.plano-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; padding: 1.4rem; }
+.plano-card.destaque-plano { border-color: var(--primaria); }
+.plano-card h2 { margin: 0 0 .4rem; text-transform: uppercase; }
+.plano-preco { font-size: 1.6rem; font-weight: 900; color: var(--primaria); margin: .6rem 0; }
+.plano-card ul { padding-left: 1.1rem; color: var(--texto-suave); }
