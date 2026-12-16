@@ -168,10 +168,10 @@ function anunciosFiltrados() {
     const opcoesAnuncio = Array.isArray(anuncio.opcoes) ? anuncio.opcoes : [];
     for (const opcao of opcoesSelecionadas) if (!opcoesAnuncio.includes(opcao)) return false;
     const precoMin = Number(elementos.precoMin?.value), precoMax = Number(elementos.precoMax?.value);
-    if (precoMin && !(Number(anuncio.preco) >= precoMin)) return false;
+    if (precoMin && !(anuncio.preco != null && Number(anuncio.preco) <= precoMin)) return false;
     if (precoMax && !(Number(anuncio.preco) <= precoMax && anuncio.preco != null)) return false;
     const idadeMin = Number(elementos.idadeMin?.value), idadeMax = Number(elementos.idadeMax?.value);
-    if (idadeMin && !(Number(anuncio.idade) >= idadeMin)) return false;
+    if (idadeMin && !(anuncio.idade != null && Number(anuncio.idade) <= idadeMin)) return false;
     if (idadeMax && !(Number(anuncio.idade) <= idadeMax && anuncio.idade != null)) return false;
     if (!termo) return true;
     const texto = normalizarTexto(
