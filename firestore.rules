@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// ============================================================
+// Regras do Firestore — RJ Terapia (coleção "anuncios")
+//
+// Administrador (grafia confirmada): rjterapia@gmail.com
+// O mesmo e-mail precisa estar em assets/js/site-config.js
+// e em storage.rules.
+//
+// Como publicar: console do Firebase > Firestore Database >
+// aba "Rules" > cole este conteúdo > Publish.
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function ehAdministrador() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'rjterapia@gmail.com'
+        ];
+    }
+
+    function textoValido(valor, minimo, maximo) {
+      return valor is string && valor.size() >= minimo && valor.size() <= maximo;
+    }
+
+    function textoOpcionalValido(valor, maximo) {
+      return valor == null || textoValido(valor, 0, maximo);
+    }
+
+    function anuncioValido(dados) {
+      return dados.keys().hasOnly([
+          'nome', 'servico', 'bairro', 'cidade',
+          'descricaoCurta', 'descricaoCompleta',
+          'preco', 'duracao', 'horario', 'whatsapp', 'tags',
+          'imagemUrl', 'imagemPath', 'ordem',
+          'destaque', 'verificado', 'publicado',
+          'criadoEm', 'atualizadoEm'
+        ])
+        && dados.keys().hasAll([
+          'nome', 'servico', 'bairro', 'cidade',
+          'descricaoCurta', 'descricaoCompleta',
+          'preco', 'duracao', 'horario', 'whatsapp', 'tags',
+          'imagemUrl', 'imagemPath', 'ordem',
+          'destaque', 'verificado', 'publicado',
+          'criadoEm', 'atualizadoEm'
+        ])
+        && textoValido(dados.nome, 1, 120)
+        && textoValido(dados.servico, 1, 60)
+        && textoValido(dados.bairro, 0, 60)
+        && textoValido(dados.cidade, 1, 60)
+        && textoValido(dados.descricaoCurta, 1, 240)
+        && textoValido(dados.descricaoCompleta, 0, 4000)
+        // Preço opcional: null = "sob consulta" na vitrine.
+        && (dados.preco == null || (dados.preco is number && dados.preco >= 0))
+        && textoValido(dados.duracao, 0, 60)
+        && textoValido(dados.horario, 0, 120)
+        && textoOpcionalValido(dados.whatsapp, 200)
+        && dados.tags is list && dados.tags.size() <= 8
+        && textoOpcionalValido(dados.imagemUrl, 2000)
+        && textoOpcionalValido(dados.imagemPath, 500)
+        && (dados.ordem == null || dados.ordem is int)
+        && dados.destaque is bool
+        && dados.verificado is bool
+        && dados.publicado is bool
+        && dados.criadoEm is timestamp
+        && dados.atualizadoEm is timestamp;
+    }
+
+    match /anuncios/{anuncioId} {
+      // Qualquer visitante lê somente anúncios publicados.
+      // O administrador lê todos, incluindo rascunhos.
+      allow read: if resource.data.publicado == true || ehAdministrador();
+
+      allow create: if ehAdministrador()
+        && anuncioValido(request.resource.data)
+        && request.resource.data.criadoEm == request.time
+        && request.resource.data.atualizadoEm == request.time;
+
+      allow update: if ehAdministrador()
+        && anuncioValido(request.resource.data)
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && request.resource.data.atualizadoEm == request.time;
+
+      allow delete: if ehAdministrador();
+    }
+
+    // Todo o resto fica fechado.
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}

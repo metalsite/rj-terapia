@@ -3,347 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RJ Terapia</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f1115;
-      color: #f5f5f5;
-      line-height: 1.5;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    header {
-      background:
-        radial-gradient(circle at top left, rgba(37, 211, 102, 0.18), transparent 35%),
-        radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 25%),
-        linear-gradient(135deg, #0f1115, #171b22 55%, #0f1115);
-      padding: 90px 20px 120px;
-      text-align: center;
-    }
-
-    
-    header h1 {
-      font-size: 56px;
-      margin-bottom: 18px;
-    }
-
-    header p {
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: 20px;
-      color: #c7c7c7;
-    }
-
-    .search-wrapper {
-      max-width: 1150px;
-      margin: -48px auto 70px;
-      padding: 0 20px;
-    }
-
-    .search-section {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 22px;
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr auto;
-      gap: 16px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .search-section input,
-    .search-section select {
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 14px;
-      border: none;
-      font-size: 15px;
-    }
-
-    .search-section button {
-      padding: 16px 28px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #25d366, #179c49);
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .promo-banner {
-      max-width: 1150px;
-      margin: 0 auto 50px;
-      padding: 0 20px;
-    }
-
-    .promo-box {
-      background: linear-gradient(135deg, #25d366, #179c49);
-      color: white;
-      border-radius: 20px;
-      padding: 22px;
-      text-align: center;
-      font-weight: bold;
-      font-size: 22px;
-      box-shadow: 0 18px 45px rgba(37, 211, 102, 0.20);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px 80px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .section-header h2 {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: rgba(255,255,255,0.04);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.25);
-    }
-
-    .profile-img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 18px;
-      margin-bottom: 18px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(37, 211, 102, 0.12);
-      color: #7ff3a8;
-      margin-bottom: 16px;
-    }
-
-    .card h3 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .service,
-    .location,
-    .rating,
-    .price {
-      margin-bottom: 10px;
-    }
-
-    .price {
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    .card-info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .chip {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      font-size: 13px;
-    }
-
-    .btn {
-      display: block;
-      text-align: center;
-      background: linear-gradient(135deg, #25d366, #179c49);
-      color: white;
-      padding: 14px;
-      border-radius: 14px;
-      font-weight: bold;
-    }
-
-    .anuncie-section {
-      margin-top: 80px;
-      background: #171b22;
-      border-radius: 26px;
-      padding: 42px 30px;
-      display: grid;
-      grid-template-columns: 1.4fr auto;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .anuncie-text h3 {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    .anuncie-btn {
-      background: white;
-      color: #111;
-      padding: 16px 24px;
-      border-radius: 14px;
-      font-weight: bold;
-    }
-
-    footer {
-      padding: 30px 20px;
-      text-align: center;
-      color: #a8a8a8;
-      background: #0b0d11;
-    }
-
-    @media (max-width: 900px) {
-      .search-section {
-        grid-template-columns: 1fr;
-      }
-
-      .anuncie-section {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      header h1 {
-        font-size: 42px;
-      }
-    }
-  </style>
+  <title>RJ Terapia — Profissionais de terapia e massagem no Rio de Janeiro</title>
+  <meta name="description" content="RJ Terapia: encontre profissionais e serviços de terapia e massagem no Rio de Janeiro por bairro, cidade e tipo de serviço.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-
-  <header>
-        <h1>RJ Terapia</h1>
-    <p>Encontre profissionais, descubra serviços e anuncie sua presença na plataforma.</p>
+  <header class="cabecalho">
+    <div class="conteiner">
+      <a class="marca" href="index.html" aria-label="Página inicial do RJ Terapia">
+        <img class="marca-logo" src="assets/logo.svg" alt="Logo RJ Terapia" width="46" height="46">
+        <span>
+          <span class="marca-nome" data-nome-site>RJ Terapia</span><br>
+          <span class="marca-sub">Terapia e massagem no RJ</span>
+        </span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="anuncio.html">Anuncie aqui</a>
+        <a href="admin.html">Área administrativa</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="search-wrapper">
-    <div class="search-section">
-      <input type="text" placeholder="Digite cidade, bairro ou região">
-      <select>
-        <option>Tipo de serviço</option>
-        <option>Massagem Relaxante</option>
-        <option>Drenagem Linfática</option>
-        <option>Massagem Terapêutica</option>
-      </select>
-      <button>Buscar</button>
-    </div>
-  </div>
-
-  <div class="promo-banner">
-    <div class="promo-box">
-      Os 10 primeiros anunciantes são grátis
-    </div>
-  </div>
-
-  <main class="container">
-    <div class="section-header">
-      <h2>Profissionais em destaque</h2>
-    </div>
-
-    <section class="cards">
-
-      <article class="card">
-        <img class="profile-img"
-          src="https://plus.unsplash.com/premium_photo-1690407617542-2f210cf20d7e?q=80&w=687&auto=format&fit=crop"
-          alt="Maria Silva">
-
-        <div class="tag">Destaque</div>
-
-        <h3>Maria Silva</h3>
-        <div class="service">Massagem Relaxante</div>
-        <div class="location">Copacabana - RJ</div>
-        <div class="rating">★★★★★</div>
-        <div class="price">A partir de R$ 80</div>
-
-        <div class="card-info">
-          <span class="chip">Horário flexível</span>
-          <span class="chip">Perfil verificado</span>
-        </div>
-
-        <a href="#" class="btn">Contato WhatsApp</a>
-      </article>
-
-      <article class="card">
-        <img class="profile-img"
-          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=688&auto=format&fit=crop"
-          alt="Carla Souza">
-
-        <div class="tag">Premium</div>
-
-        <h3>Carla Souza</h3>
-        <div class="service">Drenagem Linfática</div>
-        <div class="location">Tijuca - RJ</div>
-        <div class="rating">★★★★☆</div>
-        <div class="price">A partir de R$ 100</div>
-
-        <div class="card-info">
-          <span class="chip">Boa avaliação</span>
-          <span class="chip">Atendimento dedicado</span>
-        </div>
-
-        <a href="#" class="btn">Contato WhatsApp</a>
-      </article>
-
-      <article class="card">
-        <img class="profile-img"
-          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=687&auto=format&fit=crop"
-          alt="Ana Martins">
-
-        <div class="tag">Novo perfil</div>
-
-        <h3>Ana Martins</h3>
-        <div class="service">Massagem Terapêutica</div>
-        <div class="location">Centro - RJ</div>
-        <div class="rating">★★★★★</div>
-        <div class="price">A partir de R$ 120</div>
-
-        <div class="card-info">
-          <span class="chip">Ambiente reservado</span>
-          <span class="chip">Premium</span>
-        </div>
-
-        <a href="#" class="btn">Contato WhatsApp</a>
-      </article>
-
+  <main class="conteiner">
+    <section class="hero">
+      <h1>Encontre profissionais de <span class="verde">terapia e massagem</span> no Rio de Janeiro</h1>
+      <p data-slogan-site>Encontre profissionais e serviços de terapia e massagem no Rio de Janeiro, perto de você.</p>
     </section>
 
-    <section class="anuncie-section">
-      <div class="anuncie-text">
-        <h3>Quer anunciar na RJ Terapia?</h3>
-        <p>Participe do início da plataforma e aproveite a promoção de lançamento.</p>
+    <section class="banner-anunciante" aria-label="Anuncie no RJ Terapia">
+      <div>
+        <strong>🎉 Os 10 primeiros anunciantes são grátis!</strong>
+        <p>Você é profissional de terapia ou massagem? Garanta sua vaga e apareça para clientes da sua região.</p>
+      </div>
+      <a class="botao" href="anuncio.html">Anuncie aqui</a>
+    </section>
+
+    <div id="aviso-configuracao" class="aviso oculto" role="status">
+      <strong>👀 Prévia do site — configuração não reconhecida</strong>
+      <p>
+        Você está vendo os <strong>10 serviços iniciais</strong> do catálogo como
+        prévia, ainda <strong>não salvos no banco de dados</strong>. Confira
+        <code>assets/js/firebase-config.js</code> e o guia no <code>README.md</code>.
+      </p>
+    </div>
+
+    <div id="aviso-erro" class="aviso aviso-erro oculto" role="alert"></div>
+
+    <section aria-label="Buscar profissionais">
+      <div class="ferramentas">
+        <div class="campo campo-busca">
+          <label for="busca">Buscar por nome, serviço, bairro ou cidade</label>
+          <input type="search" id="busca" placeholder="Ex.: massagem relaxante, Copacabana, Niterói…" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="filtro-servico">Tipo de serviço</label>
+          <select id="filtro-servico">
+            <option value="">Todos os serviços</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ordenacao">Ordenar por</label>
+          <select id="ordenacao">
+            <option value="padrao">Destaques primeiro</option>
+            <option value="recentes">Mais recentes</option>
+            <option value="menor-preco">Menor preço</option>
+            <option value="maior-preco">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <p class="contagem-resultados" id="contagem-resultados" aria-live="polite"></p>
+    </section>
+
+    <section aria-label="Profissionais anunciados">
+      <div id="grade-produtos" class="grade-produtos"></div>
+
+      <div id="estado-carregando" class="estado-vazio oculto">
+        <div class="icone" aria-hidden="true">⏳</div>
+        <h2>Carregando profissionais…</h2>
+        <p>Aguarde um instante.</p>
       </div>
 
-      <a href="anuncio.html" class="anuncie-btn">Anuncie Aqui</a>
+      <div id="estado-vazio" class="estado-vazio oculto">
+        <div class="icone" aria-hidden="true">🌿</div>
+        <h2>Nenhum anúncio publicado ainda</h2>
+        <p>Os primeiros profissionais estão chegando. É profissional de terapia ou massagem? Os 10 primeiros anunciantes são grátis.</p>
+        <p style="margin-top:1rem">
+          <a class="botao" href="anuncio.html">Anuncie aqui</a>
+        </p>
+      </div>
+
+      <div id="estado-sem-resultado" class="estado-vazio oculto">
+        <div class="icone" aria-hidden="true">🔍</div>
+        <h2>Nada encontrado</h2>
+        <p>Nenhum profissional combina com essa busca ou serviço. Tente outra palavra, bairro ou cidade.</p>
+        <p style="margin-top:1rem">
+          <button type="button" class="botao botao-secundario" id="botao-limpar-filtros">Limpar busca e filtros</button>
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    © 2026 RJ Terapia. Todos os direitos reservados.
+  <footer class="rodape">
+    <div class="conteiner">
+      <p class="rodape-marca"><img class="rodape-logo" src="assets/logo.svg" alt="" width="34" height="34"> <span><span data-nome-site>RJ Terapia</span> — plataforma de divulgação de profissionais e serviços de terapia e massagem. Preços, horários e disponibilidade são de responsabilidade de cada anunciante; confirme tudo pelo WhatsApp antes de agendar.</span></p>
+    </div>
   </footer>
 
+  <dialog class="modal" id="modal-produto" aria-labelledby="modal-nome">
+    <button type="button" class="modal-fechar" id="modal-fechar" aria-label="Fechar detalhes do profissional">✕</button>
+    <div class="modal-conteudo">
+      <div class="modal-imagem" id="modal-imagem"></div>
+      <div class="modal-corpo">
+        <span class="cartao-categoria" id="modal-servico"></span>
+        <h2 id="modal-nome"></h2>
+        <div class="etiquetas" id="modal-selos"></div>
+        <div class="modal-info" id="modal-info"></div>
+        <p class="cartao-precos" id="modal-precos"></p>
+        <p class="modal-descricao" id="modal-descricao"></p>
+        <div class="chips" id="modal-tags"></div>
+        <div class="modal-acoes">
+          <a class="botao botao-whatsapp oculto" id="modal-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+          <button type="button" class="botao botao-secundario" id="modal-voltar">Voltar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/public.js"></script>
 </body>
 </html>

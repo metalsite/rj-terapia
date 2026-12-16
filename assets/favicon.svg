@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RJ Terapia — favicon derivado da logo (assets/logo.svg). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2b1a"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="verde" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="232" rx="54" fill="url(#fundo)"/>
+  <path d="M150 30c24-9 46 2 54 9-4 24-22 44-48 48-15 2-28-4-32-15 13-5 22-16 26-42z" fill="url(#verde)"/>
+  <text x="30" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="112" font-weight="800" fill="#ffffff" letter-spacing="-4">R<tspan fill="#4ade80">J</tspan></text>
+  <path d="M34 200c28-19 47 11 75-6s47 11 75-6c10-6 18-8 24-5" fill="none" stroke="url(#verde)" stroke-width="10" stroke-linecap="round"/>
+</svg>

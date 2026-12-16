@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// ============================================================
+// Regras do Firebase Storage — fotos dos anúncios do RJ Terapia
+//
+// Administrador (grafia confirmada): rjterapia@gmail.com
+// O mesmo e-mail precisa estar em assets/js/site-config.js
+// e em firestore.rules.
+//
+// Como publicar: console do Firebase > Storage > aba "Rules"
+// > cole este conteúdo > Publish.
+// ============================================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function ehAdministrador() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'rjterapia@gmail.com'
+        ];
+    }
+
+    function imagemValida() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches(
+          'image/(jpeg|png|webp|gif|avif)'
+        );
+    }
+
+    // Fotos dos anúncios: leitura pública (a vitrine precisa
+    // mostrar as imagens), escrita só do administrador.
+    match /anuncios/{arquivo=**} {
+      allow read: if true;
+      allow create, update: if ehAdministrador() && imagemValida();
+      allow delete: if ehAdministrador();
+    }
+
+    // Todo o resto fica fechado.
+    match /{caminho=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2b1a"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="205" fill="none" stroke="#2f6b45" stroke-width="3"/>
+  <circle cx="400" cy="300" r="168" fill="rgba(74,222,128,0.07)"/>
+  
+  <circle cx="400" cy="300" r="34" fill="url(#g)"/>
+  <circle cx="400" cy="175" r="24" fill="#eef6f1"/>
+  <circle cx="400" cy="425" r="24" fill="#eef6f1"/>
+  <circle cx="275" cy="300" r="24" fill="#eef6f1"/>
+  <circle cx="525" cy="300" r="24" fill="#eef6f1"/>
+  <circle cx="312" cy="212" r="17" fill="url(#g)" opacity="0.75"/>
+  <circle cx="488" cy="212" r="17" fill="url(#g)" opacity="0.75"/>
+  <circle cx="312" cy="388" r="17" fill="url(#g)" opacity="0.75"/>
+  <circle cx="488" cy="388" r="17" fill="url(#g)" opacity="0.75"/>
+  <path d="M400 199v67M400 334v67M299 300h67M434 300h67" stroke="#2f6b45" stroke-width="6"/>
+</svg>

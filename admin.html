@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área administrativa — RJ Terapia</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="conteiner">
+      <a class="marca" href="index.html" aria-label="Voltar para a vitrine do RJ Terapia">
+        <img class="marca-logo" src="assets/logo.svg" alt="Logo RJ Terapia" width="46" height="46">
+        <span>
+          <span class="marca-nome" data-nome-site>RJ Terapia</span><br>
+          <span class="marca-sub">Área administrativa</span>
+        </span>
+      </a>
+      <nav aria-label="Navegação do admin">
+        <span class="usuario-logado oculto" id="usuario-logado"></span>
+        <a href="index.html">Ver vitrine</a>
+        <a href="anuncio.html">Página de anúncio</a>
+        <button type="button" class="botao botao-secundario botao-pequeno oculto" id="botao-sair-topo">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteiner">
+    <div id="aviso-configuracao" class="aviso oculto" role="status">
+      <strong>⚙️ Configuração pendente</strong>
+      <p>
+        A configuração do Firebase não foi reconhecida, então o login e o
+        cadastro de anúncios estão desativados. Confira
+        <code>assets/js/firebase-config.js</code> e o guia no
+        arquivo <code>README.md</code>.
+      </p>
+    </div>
+
+    <div id="mensagem" class="aviso oculto" role="status" aria-live="polite"></div>
+
+    <!-- Tela de login -->
+    <section id="tela-login" class="painel tela-central oculto" aria-labelledby="titulo-login">
+      <img src="assets/logo.svg" alt="Logo RJ Terapia" width="84" height="84" style="margin:0 auto .75rem;border-radius:20px">
+      <h1 id="titulo-login">Entrar na área administrativa</h1>
+      <p>Use a conta do Google autorizada (<strong>rjterapia@gmail.com</strong>) para cadastrar, editar e excluir os anúncios do RJ Terapia.</p>
+      <p style="margin-top:1.25rem">
+        <button type="button" class="botao botao-google" id="botao-entrar-google">
+          <span aria-hidden="true"><strong>G</strong></span> Entrar com o Google
+        </button>
+      </p>
+      <p class="ajuda" id="login-ajuda"></p>
+    </section>
+
+    <!-- Acesso negado -->
+    <section id="tela-negado" class="painel tela-central oculto" aria-labelledby="titulo-negado">
+      <div class="icone" aria-hidden="true">⛔</div>
+      <h1 id="titulo-negado">Acesso negado</h1>
+      <p id="texto-negado">
+        Esta conta do Google não está autorizada a administrar o RJ Terapia.
+      </p>
+      <p style="margin-top:1.25rem">
+        <button type="button" class="botao botao-secundario" id="botao-sair-negado">Sair desta conta</button>
+      </p>
+    </section>
+
+    <!-- Aplicação do admin -->
+    <section id="tela-admin" class="oculto" aria-label="Gerenciar anúncios">
+      <div class="hero" style="padding-bottom:0">
+        <h1>Gerenciar anúncios</h1>
+        <p>Cadastre, edite, publique ou oculte os profissionais anunciados. Tudo que estiver como <strong>publicado</strong> aparece na vitrine na hora.</p>
+      </div>
+
+      <div class="estatisticas" aria-label="Resumo dos anúncios">
+        <div class="estatistica"><div class="numero" id="stat-total">0</div><div class="rotulo">Anúncios cadastrados</div></div>
+        <div class="estatistica"><div class="numero" id="stat-publicados">0</div><div class="rotulo">Publicados na vitrine</div></div>
+        <div class="estatistica"><div class="numero" id="stat-rascunhos">0</div><div class="rotulo">Rascunhos (ocultos)</div></div>
+        <div class="estatistica"><div class="numero" id="stat-verificados">0</div><div class="rotulo">Verificados</div></div>
+      </div>
+
+      <div class="painel" aria-labelledby="titulo-importar">
+        <h2 id="titulo-importar">Produtos iniciais</h2>
+        <p style="color:var(--texto-suave);margin-top:0">
+          Importe os <strong>10 serviços iniciais</strong> do catálogo (Massagem Relaxante,
+          Drenagem Linfática, Massagem Terapêutica, Shiatsu, Reflexologia Podal,
+          Massagem com Pedras Quentes, Ventosaterapia, Massagem Desportiva,
+          Liberação Miofascial e Quick Massage). Eles entram sem preço
+          (“sob consulta”) e sem WhatsApp, para você completar depois.
+          Itens que já existirem são pulados — nada é duplicado nem sobrescrito.
+        </p>
+        <button type="button" class="botao" id="botao-importar-iniciais">
+          ⬇️ Importar os 10 produtos iniciais
+        </button>
+      </div>
+
+      <div class="grade-admin">
+        <!-- Formulário -->
+        <div class="painel">
+          <h2 id="titulo-formulario">Novo anúncio</h2>
+          <form class="formulario" id="formulario-anuncio" novalidate>
+            <div class="campo">
+              <label for="campo-nome">Nome do profissional / anunciante *</label>
+              <input type="text" id="campo-nome" maxlength="120" required placeholder="Ex.: Maria Silva — Massoterapeuta">
+              <p class="erro-campo oculto" id="erro-nome"></p>
+            </div>
+
+            <div class="campo">
+              <label for="campo-servico">Tipo de serviço *</label>
+              <input type="text" id="campo-servico" maxlength="60" required list="lista-servicos" placeholder="Ex.: Massagem Relaxante">
+              <datalist id="lista-servicos"></datalist>
+              <p class="ajuda">Escolha um serviço já usado ou digite um novo. Vira o filtro da vitrine.</p>
+              <p class="erro-campo oculto" id="erro-servico"></p>
+            </div>
+
+            <div class="duas-colunas">
+              <div class="campo">
+                <label for="campo-bairro">Bairro</label>
+                <input type="text" id="campo-bairro" maxlength="60" placeholder="Ex.: Copacabana">
+              </div>
+              <div class="campo">
+                <label for="campo-cidade">Cidade *</label>
+                <input type="text" id="campo-cidade" maxlength="60" required placeholder="Ex.: Rio de Janeiro">
+                <p class="erro-campo oculto" id="erro-cidade"></p>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="campo-descricao-curta">Descrição curta *</label>
+              <textarea id="campo-descricao-curta" maxlength="240" required placeholder="Resumo que aparece no cartão da vitrine (até 240 caracteres)."></textarea>
+              <p class="erro-campo oculto" id="erro-descricao-curta"></p>
+            </div>
+
+            <div class="campo">
+              <label for="campo-descricao-completa">Descrição completa</label>
+              <textarea id="campo-descricao-completa" maxlength="4000" placeholder="Detalhes que aparecem ao abrir o anúncio: formação, técnicas, local de atendimento, diferenciais…"></textarea>
+            </div>
+
+            <div class="duas-colunas">
+              <div class="campo">
+                <label for="campo-preco">Preço a partir de (R$)</label>
+                <input type="text" id="campo-preco" inputmode="decimal" placeholder="Opcional — ex.: 120,00">
+                <p class="ajuda">Vazio = “Preço sob consulta”.</p>
+                <p class="erro-campo oculto" id="erro-preco"></p>
+              </div>
+              <div class="campo">
+                <label for="campo-horario">Horário / atendimento</label>
+                <input type="text" id="campo-horario" maxlength="120" placeholder="Ex.: Seg a sáb, 9h às 19h · domicílio">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="campo-duracao">Duração sugerida</label>
+              <input type="text" id="campo-duracao" maxlength="60" placeholder="Ex.: 60 min, 15 a 20 min…">
+            </div>
+
+            <div class="campo">
+              <label for="campo-whatsapp">WhatsApp (número ou link)</label>
+              <input type="text" id="campo-whatsapp" inputmode="tel" placeholder="Ex.: (21) 99999-8888 ou https://wa.me/5521999998888">
+              <p class="ajuda">Vira o botão verde de contato na vitrine. Deixe vazio se não quiser mostrar.</p>
+              <p class="erro-campo oculto" id="erro-whatsapp"></p>
+            </div>
+
+            <div class="campo">
+              <label for="campo-tags">Tags / características</label>
+              <input type="text" id="campo-tags" placeholder="Ex.: domicílio, atende mulheres, cartão, estacionamento">
+              <p class="ajuda">Separe por vírgulas, até 8 tags. Aparecem como selinhos no cartão.</p>
+              <p class="erro-campo oculto" id="erro-tags"></p>
+            </div>
+
+            <div class="campo">
+              <label for="campo-imagem-arquivo">Foto do profissional (enviar arquivo)</label>
+              <input type="file" id="campo-imagem-arquivo" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" disabled>
+              <p class="ajuda" id="aviso-upload-storage">
+                ⏸️ <strong>Envio de foto por arquivo temporariamente desativado:</strong>
+                ele aguarda a ativação do Firebase Storage (plano Blaze), que
+                ainda não foi feita. Por enquanto, use o endereço (URL) da foto
+                abaixo ou mantenha a ilustração local do anúncio.
+              </p>
+              <p class="erro-campo oculto" id="erro-imagem"></p>
+            </div>
+
+            <div class="campo">
+              <label for="campo-imagem-url">Endereço (URL) da foto</label>
+              <input type="url" id="campo-imagem-url" placeholder="https://exemplo.com/foto.jpg">
+              <p class="ajuda">Cole o endereço de uma imagem já publicada na internet. Deixe vazio para manter a ilustração local ou a foto atual do anúncio.</p>
+              <p class="erro-campo oculto" id="erro-imagem-url"></p>
+            </div>
+
+            <div class="campo">
+              <span id="rotulo-previa" style="font-weight:600;font-size:.92rem">Pré-visualização da foto</span>
+              <div class="previa-imagem" id="previa-imagem" role="img" aria-labelledby="rotulo-previa">
+                <span>Nenhuma foto selecionada</span>
+              </div>
+              <p style="margin:.5rem 0 0">
+                <button type="button" class="botao botao-secundario botao-pequeno oculto" id="botao-remover-imagem">Remover foto</button>
+              </p>
+            </div>
+
+            <div class="campo">
+              <label for="campo-ordem">Ordem de exibição</label>
+              <input type="number" id="campo-ordem" step="1" placeholder="Opcional — menor aparece primeiro">
+              <p class="ajuda">Deixe vazio para ordenar pelos mais recentes (destaques sempre antes).</p>
+              <p class="erro-campo oculto" id="erro-ordem"></p>
+            </div>
+
+            <fieldset style="border:1px solid var(--borda);border-radius:10px;padding:1rem">
+              <legend style="font-weight:600;padding:0 .4rem">Visibilidade</legend>
+              <div class="opcoes-check">
+                <label class="opcao-check">
+                  <input type="checkbox" id="campo-publicado" checked>
+                  <span><strong>Publicado</strong>
+                    <span class="descricao-check">Aparece na vitrine. Desmarcado = rascunho, só você vê aqui.</span>
+                  </span>
+                </label>
+                <label class="opcao-check">
+                  <input type="checkbox" id="campo-destaque">
+                  <span><strong>Destaque</strong>
+                    <span class="descricao-check">Recebe selo “Destaque” e aparece antes dos demais.</span>
+                  </span>
+                </label>
+                <label class="opcao-check">
+                  <input type="checkbox" id="campo-verificado">
+                  <span><strong>Verificado</strong>
+                    <span class="descricao-check">Recebe o selo “✓ Verificado”. Marque só após conferir o profissional.</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="acoes-formulario">
+              <button type="submit" class="botao" id="botao-salvar">Cadastrar anúncio</button>
+              <button type="button" class="botao botao-secundario oculto" id="botao-cancelar-edicao">Cancelar edição</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista -->
+        <div>
+          <div class="ferramentas" style="grid-template-columns:1fr 200px;margin-top:1.25rem">
+            <div class="campo campo-busca">
+              <label for="busca-admin">Buscar nos anúncios</label>
+              <input type="search" id="busca-admin" placeholder="Nome, serviço, bairro, cidade…" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="filtro-admin">Mostrar</label>
+              <select id="filtro-admin">
+                <option value="todos">Todos</option>
+                <option value="publicados">Publicados</option>
+                <option value="rascunhos">Rascunhos</option>
+                <option value="destaques">Destaques</option>
+                <option value="verificados">Verificados</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="contagem-resultados" id="contagem-admin" aria-live="polite"></p>
+          <div class="lista-admin" id="lista-admin"></div>
+
+          <div id="estado-vazio-admin" class="estado-vazio oculto">
+            <div class="icone" aria-hidden="true">🌿</div>
+            <h2>Nenhum anúncio cadastrado</h2>
+            <p>Use o formulário ao lado para cadastrar o primeiro profissional. Ele só aparece na vitrine quando estiver marcado como publicado.</p>
+          </div>
+
+          <div id="estado-sem-resultado-admin" class="estado-vazio oculto">
+            <div class="icone" aria-hidden="true">🔍</div>
+            <h2>Nada encontrado</h2>
+            <p>Nenhum anúncio combina com essa busca ou filtro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="conteiner">
+      <p class="rodape-marca"><img class="rodape-logo" src="assets/logo.svg" alt="" width="34" height="34"> <span>Área restrita do RJ Terapia — somente a conta administradora pode alterar os anúncios.</span></p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+    <div class="modal-corpo">
+      <h2 id="titulo-excluir">Excluir anúncio?</h2>
+      <p class="modal-descricao" id="texto-excluir"></p>
+      <div class="modal-acoes">
+        <button type="button" class="botao botao-perigo" id="botao-confirmar-excluir">Sim, excluir</button>
+        <button type="button" class="botao botao-secundario" id="botao-cancelar-excluir">Cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>
