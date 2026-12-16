@@ -3,19 +3,19 @@
    ============================================================ */
 
 :root {
-  /* Identidade RJ Terapia: fundo escuro + verde */
-  --fundo: #0b120e;
-  --superficie: #15201a;
-  --superficie-2: #1d2c23;
-  --texto: #eef6f1;
-  --texto-suave: #a9bfb2;
-  --borda: #2b4034;
-  --primaria: #15803d;
-  --primaria-escura: #166534;
-  --primaria-clara: #173526;
-  --verde-vivo: #4ade80;
-  --destaque: #fbbf24;
-  --destaque-fundo: #3a2d10;
+  /* Identidade RJ Terapia: preto e rosa (layout escolhido por Thyago em 2026-12-16) */
+  --fundo: #0a0a0a;
+  --superficie: #161616;
+  --superficie-2: #1f1f1f;
+  --texto: #ffffff;
+  --texto-suave: #bbbbbb;
+  --borda: #2c2c2c;
+  --primaria: #ff4d8d;
+  --primaria-escura: #ff8fbb;
+  --primaria-clara: #2b1220;
+  --verde-vivo: #ff4d8d;
+  --destaque: #ff8fbb;
+  --destaque-fundo: #2b1220;
   --perigo: #f87171;
   --perigo-fundo: #3d1a18;
   --aviso-fundo: #38300f;
@@ -1087,3 +1087,16 @@ textarea::placeholder {
   border-radius: 9px;
   flex: none;
 }
+
+/* ---------- Layout Preto e Rosa (2026-12-16) ---------- */
+.cabecalho { background: rgba(10,10,10,.94); border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
+.marca-nome { text-transform: uppercase; font-weight: 900; letter-spacing: .02em; }
+.cabecalho nav a { border-color: var(--primaria); color: #fff; font-weight: 700; }
+.cabecalho nav a:hover { background: var(--primaria); }
+.hero h1 { text-transform: uppercase; font-size: clamp(2rem, 5.5vw, 3.4rem); font-weight: 900; }
+.cartao-produto { border-radius: 18px; }
+.cartao-produto:hover { border-color: var(--primaria); }
+.cartao-imagem { aspect-ratio: 3 / 4; }
+.cartao-categoria { color: var(--primaria); }
+.preco { color: var(--primaria-escura); }
+.selo { border-color: rgba(255,77,141,.5); }
