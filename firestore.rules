@@ -48,7 +48,8 @@ service cloud.firestore {
           'criadoEm', 'atualizadoEm'
         ])
         && textoValido(dados.nome, 1, 120)
-        && textoValido(dados.servico, 1, 60)
+        // servico guarda 1+ categorias separadas por vírgula.
+        && textoValido(dados.servico, 1, 180)
         && textoValido(dados.bairro, 0, 60)
         && textoValido(dados.cidade, 1, 60)
         && textoValido(dados.descricaoCurta, 1, 240)
