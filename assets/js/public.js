@@ -29,6 +29,7 @@ const elementos = {
   idadeMin: document.querySelector("#idade-min"),
   idadeMax: document.querySelector("#idade-max"),
   gruposFiltros: document.querySelector("#grupos-filtros"),
+  chipsBairros: document.querySelector("#chips-bairros"),
   contagem: document.querySelector("#contagem-resultados"),
   grade: document.querySelector("#grade-produtos"),
   carregando: document.querySelector("#estado-carregando"),
@@ -210,6 +211,28 @@ function anunciosFiltrados() {
   return lista;
 }
 
+// Chips de bairros com contagem de anúncios (só bairros com oferta).
+function atualizarBairros() {
+  if (!elementos.chipsBairros) return;
+  const contagem = new Map();
+  for (const a of todosAnuncios) {
+    const bairro = String(a.bairro || "").trim();
+    if (bairro) contagem.set(bairro, (contagem.get(bairro) || 0) + 1);
+  }
+  const bairros = [...contagem.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], "pt-BR"));
+  elementos.chipsBairros.innerHTML = bairros.length
+    ? '<span class="chips-bairros-titulo">📍 Bairros:</span>' + bairros.map(([b, n]) =>
+        `<button type="button" class="filtro-chip" data-bairro="${escaparHtml(b)}">${escaparHtml(b)} (${n})</button>`).join("")
+    : "";
+}
+elementos.chipsBairros?.addEventListener("click", (evento) => {
+  const chip = evento.target.closest("[data-bairro]");
+  if (!chip) return;
+  elementos.busca.value = chip.dataset.bairro;
+  renderizar();
+  document.querySelector("#grade-produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 function atualizarServicos() {
   const selecionado = elementos.filtroServico.value;
   const servicos = [...new Set(todosAnuncios.flatMap(categoriasDoAnuncio))].sort(
@@ -342,6 +365,7 @@ async function iniciar() {
     elementos.avisoConfiguracao.classList.remove("oculto");
     todosAnuncios = PRODUTOS_INICIAIS.filter((item) => item.publicado);
     atualizarServicos();
+        atualizarBairros();
     renderizar();
     return;
   }
@@ -363,6 +387,7 @@ async function iniciar() {
           ...documento.data(),
         }));
         atualizarServicos();
+        atualizarBairros();
         renderizar();
       },
       (erro) => {
